@@ -51,7 +51,7 @@ A C interpreter that executes structured machine code files. Implements:
 
 | Opcode | Operation |
 |--------|-----------|
-| `+0` | ASSIGN — copy variable value to memory location |
+| `+0` | ASSIGN: copy variable value to memory location |
 | `+1` | ADD |
 | `-1` | SUB |
 | `+2` | MUL |
@@ -60,9 +60,9 @@ A C interpreter that executes structured machine code files. Implements:
 | `-4` | Branch if not equal |
 | `+5` | Branch if ≥ |
 | `-5` | Branch if < |
-| `+6` | RFA — read from array |
-| `-6` | RIA — write into array |
-| `+7` | LOOP — increment and branch |
+| `+6` | RFA: read from array |
+| `-6` | RIA: write into array |
+| `+7` | LOOP: increment and branch |
 | `+8` | READ from input |
 | `-8` | PRINT to stdout |
 | `+9000000000` | HALT |
@@ -150,7 +150,7 @@ gcc interpreter.c -o interpreter
 | `test1.flwr` | Basic for loop, variable declarations, 10×10 garden |
 | `test2.flwr` | Nested for loops, navigation algorithm scaffold |
 | `test3.flwr` | Full garden construction (barriers, flowers, grass, picker, exit) + if/else |
-| `test4.flwr` | Intentionally malformed (missing assignment value) — tests parser error reporting |
+| `test4.flwr` | Intentionally malformed (missing assignment value), tests parser error reporting |
 
 ---
 
@@ -160,7 +160,7 @@ gcc interpreter.c -o interpreter
 FlowerLanguageTranslator/
 ├── flwr_lexer.py       Lexical analyzer (54-token table, symbol + variable tables)
 ├── flwr_parser.py      Recursive-descent parser (CST + AST construction)
-├── main.py             Entry point — runs lexer + parser on all .flwr files
+├── main.py             Entry point, runs lexer + parser on all .flwr files
 ├── interpreter.c       C interpreter with full opcode execution engine
 ├── test_suit/
 │   ├── test1.flwr
@@ -175,7 +175,7 @@ FlowerLanguageTranslator/
 ## Known Limitations
 
 - Code generation (CST → machine code) is not implemented in this version. The interpreter is functional and executes machine code files when provided directly.
-- The interpreter's `main()` function expects a hardcoded `loop.txt` input file — update the filename before running.
+- The interpreter's `main()` function expects a hardcoded `loop.txt` input file. Update the filename before running.
 
 ---
 
